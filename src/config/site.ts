@@ -25,8 +25,6 @@ export const siteConfig = {
     phoneDisplay: "+91 93532 44942",
     phoneE164: "+919353244942",
     email: "info@ndmanagementgroup.com",
-    /** Where website enquiries are delivered when CONTACT_EMAIL is not set. */
-    enquiryInbox: "ndmanagementhr@gmail.com",
     address: {
       lines: ["Unit No. 506, 5th Floor, B Wing", "Mittal Towers, MG Road"],
       locality: "Bengaluru",

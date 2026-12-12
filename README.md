@@ -31,7 +31,7 @@ npm run dev                  # http://localhost:3000
 | `NEXT_PUBLIC_SITE_URL` | Yes, in production | Canonical URL without a trailing slash, e.g. `https://www.your-domain.com`. **Read at build time**, so redeploy after changing it. Used for canonical URLs, Open Graph, sitemap and structured data. On Vercel it falls back to the project's production domain; locally it defaults to `http://localhost:3000`. |
 | `RESEND_API_KEY` | For the enquiry form | API key from [Resend](https://resend.com). Server-only. |
 | `EMAIL_FROM` | For the enquiry form | Sender on the domain verified in Resend, e.g. `ND MANAGEMENT Website <enquiries@mail.your-domain.com>`. |
-| `CONTACT_EMAIL` | Recommended | Inbox that receives enquiries (`ndmanagementhr@gmail.com`). Falls back to `contact.enquiryInbox` in `src/config/site.ts`. The public email shown on the site is `contact.email`. |
+| `CONTACT_EMAIL` | Recommended | Inbox that receives enquiries (`info@ndmanagementgroup.com`). Falls back to the company email in `src/config/site.ts`. |
 
 Without `RESEND_API_KEY` and `EMAIL_FROM`, the form still validates input, but submission returns "temporarily unavailable" and shows the phone number and email instead. Each enquiry is emailed with the subject "New Website Enquiry — ND MANAGEMENT", and Reply-To is set to the client's address. Credentials are read only on the server and are never sent to the browser. Nothing is stored in a database.
 

@@ -11,7 +11,7 @@ import { rateLimit } from "@/lib/rate-limit";
  *   EMAIL_FROM      Sender on the domain verified in Resend,
  *                   e.g. "ND MANAGEMENT Website <enquiries@yourdomain.com>"
  *   CONTACT_EMAIL   Inbox that receives enquiries (falls back to
- *                   contact.enquiryInbox in src/config/site.ts)
+ *                   the company email in src/config/site.ts)
  */
 
 type ApiResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };
@@ -136,7 +136,7 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
-  const to = process.env.CONTACT_EMAIL || siteConfig.contact.enquiryInbox;
+  const to = process.env.CONTACT_EMAIL || siteConfig.contact.email;
   if (!apiKey || !from) {
     console.error("[contact] RESEND_API_KEY or EMAIL_FROM is not set; enquiry not sent.");
     return json({ ok: false, error: "Online enquiries are temporarily unavailable." }, 503);

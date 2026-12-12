@@ -11,7 +11,7 @@ Throughout, `your-domain.com` stands for the purchased domain.
 | Canonical domain | `https://www.your-domain.com` | Vercel recommends `www`. The root domain redirects to it permanently. |
 | Sending domain in Resend | the subdomain `mail.your-domain.com` | Resend recommends sending from a subdomain. Its SPF and bounce records then sit under `mail.`, so they cannot clash with any email setup on the root domain. |
 | Sender address | `enquiries@mail.your-domain.com` | No mailbox is needed. Replies go to the client through Reply-To. |
-| Recipient | `ndmanagementhr@gmail.com` | |
+| Recipient | `info@ndmanagementgroup.com` | |
 
 To make the bare domain canonical instead, swap the roles in step 3 and set `NEXT_PUBLIC_SITE_URL` to match.
 
@@ -35,7 +35,7 @@ To make the bare domain canonical instead, swap the roles in step 3 and set `NEX
    | `NEXT_PUBLIC_SITE_URL` | `https://www.your-domain.com` |
    | `RESEND_API_KEY` | the key from Resend, step 5 |
    | `EMAIL_FROM` | `ND MANAGEMENT Website <enquiries@mail.your-domain.com>` |
-   | `CONTACT_EMAIL` | `ndmanagementhr@gmail.com` |
+   | `CONTACT_EMAIL` | `info@ndmanagementgroup.com` |
 
    Mark `RESEND_API_KEY` as **Sensitive**. Never give it a `NEXT_PUBLIC_` prefix.
 3. Click **Deploy**. The site is now live on a `*.vercel.app` address.
@@ -70,7 +70,7 @@ To make the bare domain canonical instead, swap the roles in step 3 and set `NEX
 3. The form shows "submitted successfully" **only** after Resend accepts the email and returns a message id. If Resend fails, the form shows an error with the phone number and email address instead.
 
 Your existing email setup is not affected.
-- The Gmail inbox receives the enquiries, so the domain needs no MX records for receiving.
+- Enquiries go to `info@ndmanagementgroup.com`, so that mailbox must exist. Set up email hosting for the domain (Google Workspace, Zoho Mail or the registrar's mail) before launch. Its MX records are separate from Resend's and are not affected by them.
 - If the domain already has email set up (Google Workspace, Zoho, the registrar's mail), it keeps working, because Resend's records sit under the `mail.` subdomain.
 
 ## 5. Verify the sending domain (Resend)
@@ -107,7 +107,7 @@ Your existing email setup is not affected.
 
    | Type | Name / Host | Value |
    | --- | --- | --- |
-   | `TXT` | `_dmarc` | `v=DMARC1; p=none; rua=mailto:ndmanagementhr@gmail.com` |
+   | `TXT` | `_dmarc` | `v=DMARC1; p=none; rua=mailto:info@ndmanagementgroup.com` |
 
    - `p=none` only reports and blocks nothing. That is the safe starting point Resend recommends.
    - After a few weeks of passing reports you can tighten it to `p=quarantine`.
@@ -130,7 +130,7 @@ Run these on `https://www.your-domain.com` once both dashboards show verified.
 | 5 | Submit the empty form | Inline errors; focus moves to Full name; nothing is sent |
 | 6 | Enter an invalid email (`abc@`) | "Please enter a valid email address" |
 | 7 | Submit a real enquiry with your own email address as the client | Spinner, then the success message; the form resets |
-| 8 | Check `ndmanagementhr@gmail.com` | Email titled "New Website Enquiry — ND MANAGEMENT" with all fields and the IST submission time. Also check the Spam folder for the first message. |
+| 8 | Check the `info@ndmanagementgroup.com` inbox | Email titled "New Website Enquiry — ND MANAGEMENT" with all fields and the IST submission time. Also check the Spam folder for the first message. |
 | 9 | Click **Reply** on that email | The "To" field is the client's email address, not the sender address |
 | 10 | Resend dashboard → **Emails** | The message shows as *Delivered* |
 | 11 | Submit 6 times within 10 minutes | The 6th is refused with "Too many enquiries…" |
