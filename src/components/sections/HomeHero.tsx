@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
-import { HeroVisual } from "@/components/three/HeroVisual";
+import { HeroPanel } from "./HeroPanel";
 
 const proofPoints = ["Established December 2017", "Bengaluru headquartered", "ISO 9001 and ISO 45001 certification history"];
 
@@ -15,7 +15,11 @@ export function HomeHero() {
       <div aria-hidden className="bg-grid-dark absolute inset-0 -z-10" />
       <div
         aria-hidden
-        className="absolute top-1/2 right-[-12%] -z-10 size-[46rem] -translate-y-1/2 rounded-full bg-blue-600/25 blur-3xl"
+        className="absolute -top-40 -right-40 -z-10 size-[38rem] rounded-full bg-blue-600/25 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute -bottom-48 left-1/3 -z-10 size-96 rounded-full bg-accent-500/10 blur-3xl"
       />
       <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="relative z-10 lg:col-span-7">
@@ -48,10 +52,14 @@ export function HomeHero() {
             ))}
           </ul>
         </div>
-        <div className="mx-auto w-full max-w-md sm:max-w-lg lg:col-span-5 lg:max-w-none xl:-mr-12">
-          <HeroVisual />
+        <div className="mx-auto w-full max-w-md sm:max-w-lg lg:col-span-5 lg:max-w-none lg:pl-8">
+          <HeroPanel />
         </div>
       </Container>
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-accent-500/60 to-transparent"
+      />
     </section>
   );
 }

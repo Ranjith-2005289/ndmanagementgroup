@@ -29,7 +29,7 @@ const labels: Record<EnquiryField, string> = {
 };
 
 const inputClass = (invalid: boolean) =>
-  `mt-2 block w-full rounded-md border bg-white px-4 py-3 text-[0.975rem] text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] focus:outline-none focus:ring-4 ${
+  `mt-2 block w-full rounded-md border bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] focus:outline-none focus:ring-4 ${
     invalid ? "border-danger focus:border-danger focus:ring-danger/15" : "border-line-strong focus:border-blue-600 focus:ring-blue-600/15"
   }`;
 

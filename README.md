@@ -50,7 +50,6 @@ src/
     layout/               Header, MobileNav, Footer, PageHero
     sections/             page sections composed by the routes
     presence/             Karnataka map (server-rendered SVG) and interactive markers
-    three/                hero 3D scene, its static SVG fallback and loader
     contact/              enquiry form and contact details
     ui/                   design-system primitives (Container, Section, ButtonLink, Icon, Reveal, Gallery…)
   lib/                    SEO metadata, structured data, contact validation, rate limiting

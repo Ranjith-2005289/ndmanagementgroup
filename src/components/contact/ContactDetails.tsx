@@ -33,7 +33,7 @@ export function ContactDetails() {
             </span>
             <span className="min-w-0">
               <span className="block font-display text-xs font-bold tracking-[0.12em] text-muted uppercase">{item.label}</span>
-              <span className="mt-1.5 block break-words font-display text-[1.05rem] font-semibold text-navy-900 not-italic">
+              <span className="mt-1.5 block wrap-anywhere font-display text-[1.05rem] font-semibold text-navy-900 not-italic">
                 {item.value}
               </span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
